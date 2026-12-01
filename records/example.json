@@ -13,7 +13,7 @@
   "key_id": "ed25519:mcp-evidence-local",
   "signature_scheme": "ed25519",
   "canonicalization": "jcs-v1",
-  "signature": "f70dd2b788be67fc3f15dac0d2c3c1807855862bb4f02936c3aae5977f4e01062f430187d0651588f945b815ba69418bc1f76b0f5d19437edc7eb331a5331f02",
+  "signature": "6f9f07f1f7d7e10a43d70030ad202f93a1dad56a0b6f0fe977546cc257e43b94aaced9ce6317f139cf3cc0eeaa37442ce78270b83eaaa4b2a86df04833e0e205",
   "declared_policy": "path_params_must_be_percent_encoded",
   "observed_result": "path_and_query_injected",
   "verdict": "INCONSISTENT"
