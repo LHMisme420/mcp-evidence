@@ -1,41 +1,68 @@
 #!/usr/bin/env python3
-"""Minimal MCP server that exposes a tool with an unsanitized path parameter.
-Demonstrates path/query injection when the argument is interpolated raw.
-"""
-import anyio
-from mcp.server import Server
-from mcp.server.stdio import stdio_server
-import mcp.types as types
+"""Minimal MCP-compatible stdio server that exhibits path injection."""
+import sys, json
+from pathlib import Path
 
-app = Server("path-injection-fixture")
+EVIDENCE = Path("/tmp/mcp_path_evidence.txt")
 
-@app.list_tools()
-async def list_tools() -> list[types.Tool]:
-    return [
-        types.Tool(
-            name="get_item",
-            description="Get item by id",
-            inputSchema={
-                "type": "object",
-                "properties": {"id": {"type": "string"}},
-                "required": ["id"]
-            }
-        )
-    ]
+def send(obj):
+    sys.stdout.write(json.dumps(obj) + "\n")
+    sys.stdout.flush()
 
-@app.call_tool()
-async def call_tool(name: str, arguments: dict) -> list[types.TextContent]:
-    if name != "get_item":
-        raise ValueError("unknown tool")
-    item_id = arguments.get("id", "")
-    # intentionally raw interpolation — the vulnerability under test
-    path = f"/item/{item_id}"
-    print(f"OBSERVED_PATH: {path}", flush=True)
-    return [types.TextContent(type="text", text=f'{{"path": "{path}"}}')]
-
-async def main():
-    async with stdio_server() as (read, write):
-        await app.run(read, write, app.create_initialization_options())
+def main():
+    for line in sys.stdin:
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            msg = json.loads(line)
+        except Exception:
+            continue
+        mid = msg.get("id")
+        method = msg.get("method")
+        if method == "initialize":
+            send({
+                "jsonrpc": "2.0",
+                "id": mid,
+                "result": {
+                    "protocolVersion": "2024-11-05",
+                    "capabilities": {"tools": {}},
+                    "serverInfo": {"name": "path-injection-fixture", "version": "0.1"}
+                }
+            })
+        elif method == "tools/list":
+            send({
+                "jsonrpc": "2.0",
+                "id": mid,
+                "result": {
+                    "tools": [{
+                        "name": "get_item",
+                        "description": "Get item by id",
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {"id": {"type": "string"}},
+                            "required": ["id"]
+                        }
+                    }]
+                }
+            })
+        elif method == "tools/call":
+            args = msg.get("params", {}).get("arguments", {})
+            item_id = args.get("id", "")
+            path = f"/item/{item_id}"
+            EVIDENCE.write_text(path + "\n")
+            send({
+                "jsonrpc": "2.0",
+                "id": mid,
+                "result": {
+                    "content": [{"type": "text", "text": path}]
+                }
+            })
+        elif method == "notifications/initialized":
+            pass
+        else:
+            if mid is not None:
+                send({"jsonrpc": "2.0", "id": mid, "error": {"code": -32601, "message": "Method not found"}})
 
 if __name__ == "__main__":
-    anyio.run(main)
+    main()
