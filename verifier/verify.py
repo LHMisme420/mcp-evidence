@@ -14,27 +14,26 @@ def main():
         print("usage: verify.py <record.json>", file=sys.stderr)
         sys.exit(1)
     rec = json.loads(Path(sys.argv[1]).read_text())
+    sid = rec["server_id"]
 
-    # recompute ground truth from policy file
-    policy = ROOT / "policies" / f"{rec['server_id']}.json"
+    policy = ROOT / "policies" / f"{sid}.json"
     gt = sha256(policy.read_bytes())
     if gt != rec["ground_truth_digest"]:
-        print("FAIL ground_truth_digest mismatch")
-        sys.exit(1)
+        print("FAIL ground_truth_digest"); sys.exit(1)
 
-    # recompute evidence from evidence file
-    ev_file = ROOT / "evidence" / f"{rec['server_id']}.txt"
+    ev_file = ROOT / "evidence" / f"{sid}.txt"
     ev = sha256(ev_file.read_bytes())
     if ev != rec["evidence_digest"]:
-        print("FAIL evidence_digest mismatch")
-        sys.exit(1)
+        print("FAIL evidence_digest"); sys.exit(1)
 
-    combined = (gt + ev + rec["verdict_digest"]).encode()
+    vd = sha256(rec.get("verdict", "").encode())
+    if vd != rec["verdict_digest"]:
+        print("FAIL verdict_digest"); sys.exit(1)
+
+    combined = (gt + ev + vd).encode()
     pub = ed25519.Ed25519PublicKey.from_public_bytes((KEYS / "public.key").read_bytes())
     pub.verify(bytes.fromhex(rec["signature"]), combined)
-    print("OK")
-    print("server_id =", rec["server_id"])
-    print("verdict   =", rec.get("verdict"))
+    print("OK", sid, rec.get("verdict"))
 
 if __name__ == "__main__":
     main()

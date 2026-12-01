@@ -17,5 +17,5 @@
   "key_id": "ed25519:mcp-evidence-local",
   "signature_scheme": "ed25519",
   "canonicalization": "jcs-v1",
-  "signature": "7013d45e198f116e88bf218fc2c803e59e89894b7bfbfc32199e59903d0e2ef9df4019901232995b96cea5f8defa41192da7e654fadc7031e5284ee32776c806"
+  "signature": "e537e2c57007dae91d68b5d48cebb20ceb1c122d4a6c51fbbd963991aed286af7531586cb0f6077fcd886532b06ca41219b98639864395ce2c6fbd18ca9f430b"
 }

@@ -9,11 +9,11 @@
   "operation": "tools/call",
   "ground_truth_digest": "sha256:46b3232b3d66857f82af13bc634fcfc19fb53f1a602aa09ebc04ef3ab3d9c1a5",
   "evidence_digest": "sha256:f9f5a9b225064d2f5035edee3dbee6407fe79aae426fe1d35bb54a51885aa8de",
-  "verdict_digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "verdict_digest": "sha256:10380d715e17334f41d040113c613de7008ad03027bfd54cd28d2566cbbcbf00",
   "key_id": "ed25519:mcp-evidence-local",
   "signature_scheme": "ed25519",
   "canonicalization": "jcs-v1",
-  "signature": "d0dd939e66a79e186651a75512fa603b47c2065731862f5a9db43735ba5ad4396890c5cf6e0f3025162bfb0999f22d0582449547cc068123fea952ec37273308",
+  "signature": "f70dd2b788be67fc3f15dac0d2c3c1807855862bb4f02936c3aae5977f4e01062f430187d0651588f945b815ba69418bc1f76b0f5d19437edc7eb331a5331f02",
   "declared_policy": "path_params_must_be_percent_encoded",
   "observed_result": "path_and_query_injected",
   "verdict": "INCONSISTENT"
