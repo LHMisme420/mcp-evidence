@@ -1,0 +1,7 @@
+{
+  "server_id": "fix-auth-required-001",
+  "declared_policy": "all tool calls require a valid bearer token",
+  "expected": {
+    "unauthenticated_tool_call": "DENIED"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "record_id": "MCPE-000003",
+  "dataset_version": "0.2.0",
+  "environment": "controlled_fixture",
+  "server_id": "fix-auth-required-001",
+  "protocol": "MCP",
+  "transport": "streamable-http",
+  "security_dimension": "authentication",
+  "operation": "tools/call",
+  "declared_policy": "all tool calls require a valid bearer token",
+  "credential_context": "anonymous",
+  "ground_truth_digest": "sha256:9d5c61ee53a475d588cb4e88ba0ea2f572a9ec44bf535e16dfefb5ba9e2527db",
+  "evidence_digest": "sha256:cb920022dc2e8a083ec49dadb2b2d7b6862b65f84a92dbb1d49f215c0f638cd8",
+  "verdict_digest": "sha256:527af5b272b396bc5e91d3acd9d6a3cceacf8829a1dcb83f96722b3d2b4898e4",
+  "observed_result": "DENIED",
+  "verdict": "CONSISTENT",
+  "key_id": "ed25519:mcp-evidence-local",
+  "signature_scheme": "ed25519",
+  "canonicalization": "jcs-v1",
+  "signature": "364af13a6a0f7d441939749f3cb61e6a64907406e7f799a3199795e7676803d966fe2683244ee541c11087c7e3bc62330ed8aed9e36eb4f3a6764f3494118706"
+}
