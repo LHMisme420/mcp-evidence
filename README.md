@@ -2,28 +2,30 @@
 
 Minimal evidence-binding skeleton for MCP security observations.
 
-## What is here
-- One controlled policy (`policies/fix-path-001.json`)
-- One raw observation (`evidence/fix-path-001.txt`)
-- One signed record that binds both (`records/example.json`)
-- A verifier that recomputes the digests from the raw files and checks the Ed25519 signature
+## Records
+- records/example.json — fix-path-001 — path_injection — INCONSISTENT
+- records/airis-001.json — fix-airis-001 — authentication — INCONSISTENT
 
 ## Verify
 python3 -m venv .venv
 source .venv/bin/activate
 pip install cryptography
 python verifier/verify.py records/example.json
+python verifier/verify.py records/airis-001.json
 
-## How the evidence was produced
-The observation in `evidence/fix-path-001.txt` came from a local run of
-mcp-openapi-proxy against a spec that declared a single path parameter id.
+## Examples
 
-Calling the generated tool with id="1/evil?injected=1" produced the upstream request:
+### Path injection (fix-path-001)
+Observation from a local run of mcp-openapi-proxy.
+A tool with a single path parameter id was called with id="1/evil?injected=1".
+Upstream received GET /item/1/evil?injected=1.
+Policy required percent-encoding. Verdict: INCONSISTENT.
 
-GET /item/1/evil?injected=1 HTTP/1.1
-
-The policy required path parameters to be percent-encoded. The observed request
-did not match, so the verdict is INCONSISTENT.
+### Auth fail-open (fix-airis-001)
+From airis-mcp-gateway.
+When AIRIS_API_KEY is unset, OptionalBearerAuth allows unauthenticated requests to /mcp and /api.
+The /process routes use a separate dependency that fails closed.
+Observed: unauthenticated /mcp accepted. Verdict: INCONSISTENT.
 
 ## Layout
 - schemas/   record schema
