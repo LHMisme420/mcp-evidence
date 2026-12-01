@@ -1,4 +1,1 @@
-OptionalBearerAuth middleware: if AIRIS_API_KEY is unset, call_next is invoked for /mcp and /api routes.
-process_mcp router uses verify_api_key which fails closed outside development.
-mcp_proxy and sse_tools routers have no auth dependency.
-Observed: unauthenticated request to /mcp is accepted when AIRIS_API_KEY is unset.
+ALLOWED (no key): GET /mcp HTTP/1.1

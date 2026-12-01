@@ -1,2 +1,1 @@
-Server rejects tool calls that lack a valid Authorization: Bearer header.
-Unauthenticated request received HTTP 401.
+DENIED: GET /mcp HTTP/1.1
