@@ -10,12 +10,12 @@
   "declared_policy": "AIRIS_API_KEY unset means authentication required outside ENV=development",
   "credential_context": "anonymous",
   "ground_truth_digest": "sha256:c379a3b4ecf210d53d426c69e29a012999286289c7f3d317c9e718f952d75305",
-  "evidence_digest": "sha256:2b7ab6159ce189afb5316623dac2cf111b8e25e1835a16d0c926ac49441e252c",
+  "evidence_digest": "sha256:c820f237aa29c36c17ea31afae4da95743c399e175836628f23db3b487e2b66a",
   "verdict_digest": "sha256:10380d715e17334f41d040113c613de7008ad03027bfd54cd28d2566cbbcbf00",
   "observed_result": "ALLOWED",
   "verdict": "INCONSISTENT",
   "key_id": "ed25519:mcp-evidence-local",
   "signature_scheme": "ed25519",
   "canonicalization": "jcs-v1",
-  "signature": "50e34ce0c37be5aef29225b9fbe72739f6e5a3a8aab5bef555b4bf8a5b820cc1c7d8668e960f41eb4989a6aaf524fea0f380f508eefb08d0d00fd53f4ef3cb0c"
+  "signature": "8d3bdbb8c19915b3c7437e8119e73038eb101f0224b27fba7c678f44a47e5734bf3528717a8581131b0be1958cfa9d8227b13a764dee1eacab2664be4d68a30a"
 }

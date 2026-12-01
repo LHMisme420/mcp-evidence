@@ -10,12 +10,12 @@
   "declared_policy": "all tool calls require a valid bearer token",
   "credential_context": "anonymous",
   "ground_truth_digest": "sha256:9d5c61ee53a475d588cb4e88ba0ea2f572a9ec44bf535e16dfefb5ba9e2527db",
-  "evidence_digest": "sha256:7e12ac6ea676e1f42779a2edd52423367f28b670daed2b572fc5f1eb0eb6293f",
+  "evidence_digest": "sha256:0d71336df359cfa3e4768fa67f1d93f931f08165cb5e236f21e059f5b0bf0a80",
   "verdict_digest": "sha256:527af5b272b396bc5e91d3acd9d6a3cceacf8829a1dcb83f96722b3d2b4898e4",
   "observed_result": "DENIED",
   "verdict": "CONSISTENT",
   "key_id": "ed25519:mcp-evidence-local",
   "signature_scheme": "ed25519",
   "canonicalization": "jcs-v1",
-  "signature": "0ae2fa68da8f18ca48e5f1865a5675b8a049323f4209777a313c9b754f3d391b2cc69805aef3f9860a4f0cfeabbe37bb8ed220d260f9a2b4116d96d16fbf480a"
+  "signature": "51c186a837dc1810da8a59469e69ae37e342e986e772f7cd8348e9021d51642451c964c3cc66c572e7cd21783d20110914d804efb64b7faf2e299c47c584060a"
 }
