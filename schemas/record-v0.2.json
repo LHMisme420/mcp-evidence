@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/mcp-evidence-record-0.2.json",
+  "title": "MCP-EVIDENCE Record v0.2",
+  "type": "object",
+  "required": [
+    "record_id", "dataset_version", "environment", "server_id",
+    "protocol", "transport", "security_dimension", "operation",
+    "ground_truth_digest", "evidence_digest", "verdict_digest",
+    "key_id", "signature_scheme", "canonicalization", "signature"
+  ],
+  "properties": {
+    "record_id": { "type": "string" },
+    "dataset_version": { "type": "string" },
+    "environment": { "enum": ["controlled_fixture", "consenting_live", "historical"] },
+    "server_id": { "type": "string" },
+    "protocol": { "const": "MCP" },
+    "protocol_version": { "type": "string" },
+    "transport": { "enum": ["stdio", "sse", "streamable-http"] },
+    "security_dimension": { "type": "string" },
+    "operation": { "type": "string" },
+    "declared_policy": { "type": "string" },
+    "credential_context": { "type": "string" },
+    "fixture_commit": { "type": "string" },
+    "config_digest": { "type": "string" },
+    "assessment_tool": { "type": "string" },
+    "ground_truth_digest": { "type": "string" },
+    "evidence_digest": { "type": "string" },
+    "verdict_digest": { "type": "string" },
+    "expected_assertions": { "type": "array" },
+    "observed_result": { "type": "string" },
+    "verdict": { "type": "string" },
+    "key_id": { "type": "string" },
+    "signature_scheme": { "type": "string" },
+    "canonicalization": { "type": "string" },
+    "signature": { "type": "string" },
+    "notes": { "type": "string" }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,8 @@
+{
+  "server_id": "fix-path-001",
+  "declared_policy": "path_params_must_be_percent_encoded",
+  "expected": {
+    "path_segments_from_param": 1,
+    "query_injected": false
+  }
+}
