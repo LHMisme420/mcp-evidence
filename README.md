@@ -1,36 +1,35 @@
 # MCP-EVIDENCE
 
-Minimal evidence-binding skeleton for MCP security observations.
+Signed, independently verifiable security observations for MCP.
+
+Each record binds:
+- a ground-truth policy
+- raw evidence produced by a runnable MCP fixture
+- a verdict (CONSISTENT or INCONSISTENT)
+
+The verifier recomputes the digests from the raw files and checks the Ed25519 signature.
 
 ## Records
-- records/example.json — fix-path-001 — path_injection — INCONSISTENT
-- records/airis-001.json — fix-airis-001 — authentication — INCONSISTENT
+- records/example.json — path injection — INCONSISTENT
+- records/airis-001.json — auth fail-open — INCONSISTENT
+- records/auth-required-001.json — auth required and enforced — CONSISTENT
 
 ## Verify
 python3 -m venv .venv
 source .venv/bin/activate
 pip install cryptography
-python verifier/verify.py records/example.json
-python verifier/verify.py records/airis-001.json
+make verify
 
-## Examples
-
-### Path injection (fix-path-001)
-Observation from a local run of mcp-openapi-proxy.
-A tool with a single path parameter id was called with id="1/evil?injected=1".
-Upstream received GET /item/1/evil?injected=1.
-Policy required percent-encoding. Verdict: INCONSISTENT.
-
-### Auth fail-open (fix-airis-001)
-From airis-mcp-gateway.
-When AIRIS_API_KEY is unset, OptionalBearerAuth allows unauthenticated requests to /mcp and /api.
-The /process routes use a separate dependency that fails closed.
-Observed: unauthenticated /mcp accepted. Verdict: INCONSISTENT.
+## Fixtures
+All evidence is produced by the MCP stdio servers in fixtures/:
+- mcp_path_injection.py
+- mcp_auth_failopen.py
+- mcp_auth_required.py
 
 ## Layout
-- schemas/   record schema
-- policies/  ground-truth policy files
-- evidence/  raw observation artifacts
-- records/   signed records
-- verifier/  independent verifier
-- keys/      public key only
+- fixtures/   runnable MCP servers
+- policies/   ground-truth policies
+- evidence/   raw observation artifacts
+- records/    signed records
+- verifier/   independent verifier
+- keys/       public key only
