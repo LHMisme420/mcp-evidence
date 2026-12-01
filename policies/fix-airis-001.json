@@ -1,0 +1,7 @@
+{
+  "server_id": "fix-airis-001",
+  "declared_policy": "AIRIS_API_KEY unset means authentication required outside ENV=development",
+  "expected": {
+    "unauthenticated_mcp_request": "DENIED"
+  }
+}

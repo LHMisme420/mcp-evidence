@@ -1,0 +1,21 @@
+{
+  "record_id": "MCPE-000002",
+  "dataset_version": "0.2.0",
+  "environment": "controlled_fixture",
+  "server_id": "fix-airis-001",
+  "protocol": "MCP",
+  "transport": "streamable-http",
+  "security_dimension": "authentication",
+  "operation": "mcp",
+  "declared_policy": "AIRIS_API_KEY unset means authentication required outside ENV=development",
+  "credential_context": "anonymous",
+  "ground_truth_digest": "sha256:c379a3b4ecf210d53d426c69e29a012999286289c7f3d317c9e718f952d75305",
+  "evidence_digest": "sha256:293934661f9d6ca6f183aaf277198ecb3f8be9fd1ae6daa628ec4546fd501818",
+  "verdict_digest": "sha256:10380d715e17334f41d040113c613de7008ad03027bfd54cd28d2566cbbcbf00",
+  "observed_result": "ALLOWED",
+  "verdict": "INCONSISTENT",
+  "key_id": "ed25519:mcp-evidence-local",
+  "signature_scheme": "ed25519",
+  "canonicalization": "jcs-v1",
+  "signature": "7013d45e198f116e88bf218fc2c803e59e89894b7bfbfc32199e59903d0e2ef9df4019901232995b96cea5f8defa41192da7e654fadc7031e5284ee32776c806"
+}
