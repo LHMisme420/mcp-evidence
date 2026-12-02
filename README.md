@@ -33,3 +33,9 @@ All evidence is produced by the MCP stdio servers in fixtures/:
 - records/    signed records
 - verifier/   independent verifier
 - keys/       public key only
+
+## Signature format
+The Ed25519 signature covers the concatenation of three digests:
+ground_truth_digest + evidence_digest + verdict_digest
+
+The verifier recomputes all three from the policy file, evidence file, and verdict string, then checks the signature over that exact concatenation.
